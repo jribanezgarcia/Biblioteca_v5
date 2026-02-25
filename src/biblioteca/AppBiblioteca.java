@@ -5,7 +5,7 @@ import biblioteca.modelo.Modelo;
 import biblioteca.vista.Vista;
 
 
-/** @author jribanezgarcia **/
+/** @author jribanezgarcia */
 
 public class AppBiblioteca {
     public static void main(String[] args) {
