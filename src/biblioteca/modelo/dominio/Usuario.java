@@ -4,7 +4,7 @@ import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class Usuario {
+public class Usuario implements Comparable<Usuario>{
     public static final String DNI_PATTERN = "([0-9]{8}|[XYZxyz][0-9]{7})[A-HJ-NP-TV-Za-hj-np-tv-z]"; //Constante para la validación de un NIE o DNI
     public static final String EMAIL_BASIC="^[A-Za-z][\\w.-]{2,14}@[A-Za-z](\\-?[A-Za-z0-9]+)*\\.[A-Za-z]{2,6}$"; //Constante para la validacion de un email
     private String dni;
@@ -111,5 +111,9 @@ public class Usuario {
                 "\nemail='" + this.email + '\'' +
                 "\n"+ this.direccion;
     }
-
+    //comparamos por nombre ignorando mayúsculas y minúsculas.
+    @Override
+    public int compareTo(Usuario o) {
+        return this.nombre.compareToIgnoreCase(o.nombre);
+    }
 }

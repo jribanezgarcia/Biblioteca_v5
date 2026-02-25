@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class Libro {
+public class Libro implements Comparable<Libro>{
     public static final String ISBN_PATTERN = "^(978|979)-[0-9]{1,5}-[0-9]{1,7}-[0-9]{1,7}-[0-9]$"; //Constante para la validación del número ISBN del libro.
     private Categoria categoria;
     private String isbn;
@@ -141,5 +141,14 @@ public class Libro {
                 "\nISBN='" + this.isbn + '\'' +
                 "\nAño=" + this.anio +
                 "\n" + autoresComoCadena();
+    }
+    //metodo ordena primero alfabenticamente sin tener en cuenta mayusculas o minusculas y si hay empate por año.
+    @Override
+    public int compareTo(Libro o) {
+        int resultadoComparacion = this.titulo.compareToIgnoreCase(o.titulo);
+        if (resultadoComparacion == 0) {
+            return o.anio - this.anio;
+        }
+        return resultadoComparacion;
     }
 }
