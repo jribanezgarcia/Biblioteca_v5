@@ -1,5 +1,6 @@
 package biblioteca.modelo.negocio;
 
+import biblioteca.modelo.dominio.Audiolibro;
 import biblioteca.modelo.dominio.Libro;
 
 import java.util.ArrayList;
@@ -20,7 +21,12 @@ public class Libros {
         if (buscar(libro) != null) {
             throw new Exception("!!ERROR!!! El libro ya estaba dado de alta");
         }
-        libros.add(new Libro(libro));
+        if (libro instanceof Audiolibro) {
+            libros.add(new Audiolibro((Audiolibro) libro));
+        } else {
+            libros.add(new Libro(libro));
+        }
+
     }
 
 
@@ -40,19 +46,30 @@ public class Libros {
         if (libro == null) {
             throw new Exception("el libro no puede ser nulo");
         }
-        int indiceBuscar= libros.indexOf(libro); //usamos index0f en vez de for each para buscar.
-        if (indiceBuscar>-1){
-            return new Libro(libros.get((indiceBuscar)));
-        }else{
-            return null;
+        int indiceBuscar = libros.indexOf(libro); //usamos index0f en vez de for each para buscar.
+        if (indiceBuscar > -1) {
+            Libro libroEncontrado = libros.get(indiceBuscar); //buscamos el libro real que será Audiolibro o Libro
+            if (libroEncontrado instanceof Audiolibro) {
+                return new Audiolibro((Audiolibro)libroEncontrado); //hacemos la copia del libro encontrado si es Audio libro, se podrá devolver solo la copia?
+            } else {
+                return new Libro(libroEncontrado);
+            }
         }
+        return null;
     }
+
+
+
 
     //Metodo para que devuelva un nuevo Array de tipo Libro solo con los libros dados de alta, es decir sin nulos.
     public List<Libro> todos() throws Exception {
         List<Libro> listaSinNulos = new ArrayList<>();
         for (Libro l : libros) {
-                listaSinNulos.add(new Libro(l)); //hacemos copia profunda como estaba hecha en la tarea anterior.
+            if (l instanceof Audiolibro) {
+                listaSinNulos.add(new Audiolibro((Audiolibro) l));
+            } else {
+                listaSinNulos.add(new Libro(l));
+            }
         }
         return listaSinNulos;
     }

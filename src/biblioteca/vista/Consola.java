@@ -3,6 +3,7 @@ package biblioteca.vista;
 import biblioteca.Entrada;
 import biblioteca.modelo.dominio.*;
 
+import java.time.Duration;
 import java.time.LocalDate;
 
 public class Consola {
@@ -110,40 +111,90 @@ public class Consola {
             Libro libroVirtual = new Libro(isbBuscar, "titulo", 2000, Categoria.OTROS);
             return libroVirtual;
         } else {
-            System.out.println("Introduce el número ISBN.");
-            System.out.println("Debe comenzar con 978 o 979, seguido por números.");
-            System.out.println("Ejemplo válido: 978-3-16-148410-0");
-            String isbn = Entrada.cadena();
-            System.out.println("Inserta titulo del libro");
-            String titulo = Entrada.cadena();
-            System.out.println("Introduce el año del libro que debe ser un número positivo");
-            int anio = Entrada.entero();
-            System.out.println("Introduzca la Categoria del Libro");
-            for (int i = 0; i < Categoria.values().length; i++) {
-                System.out.printf("%d.- %s%n", Categoria.values()[i].ordinal() + 1, Categoria.values()[i]);
-            }
-            int numCategoria;
-            do {
-                System.out.println("Introduzca la Categoria del Libro 1-7");
-                numCategoria = Entrada.entero();
-            } while (numCategoria < 1 || numCategoria >= Categoria.values().length + 1);
-            Categoria categoria = Categoria.values()[numCategoria - 1];
-            Libro libroNuevo = new Libro(isbn, titulo, anio, categoria);
-            int numeroAutores = -1;
-            do { // Ahora no hay maximo de autores.
-                System.out.println("¿Cuántos Autores tiene el libro?");
-                numeroAutores = Entrada.entero();
-                if (numeroAutores < 1 ) {
-                    System.out.println("Error al introducir el número de autores");
+            int tipoLibro=0;
+            do{
+                System.out.println("Pulsa 1 para Libro"+"\nPulsa 2 para Audiolibro");
+                tipoLibro = Entrada.entero();
+            }while(tipoLibro!=1 && tipoLibro!=2);
+            if(tipoLibro==1) {
+                System.out.println("Introduce el número ISBN.");
+                System.out.println("Debe comenzar con 978 o 979, seguido por números.");
+                System.out.println("Ejemplo válido: 978-3-16-148410-0");
+                String isbn = Entrada.cadena();
+                System.out.println("Inserta titulo del libro");
+                String titulo = Entrada.cadena();
+                System.out.println("Introduce el año del libro que debe ser un número positivo");
+                int anio = Entrada.entero();
+                System.out.println("Introduzca la Categoria del Libro");
+                for (int i = 0; i < Categoria.values().length; i++) {
+                    System.out.printf("%d.- %s%n", Categoria.values()[i].ordinal() + 1, Categoria.values()[i]);
                 }
-            } while (numeroAutores < 1);
+                int numCategoria;
+                do {
+                    System.out.println("Introduzca la Categoria del Libro 1-7");
+                    numCategoria = Entrada.entero();
+                } while (numCategoria < 1 || numCategoria >= Categoria.values().length + 1);
+                Categoria categoria = Categoria.values()[numCategoria - 1];
+                Libro libroNuevo = new Libro(isbn, titulo, anio, categoria);
+                int numeroAutores = -1;
+                do { // Ahora no hay maximo de autores.
+                    System.out.println("¿Cuántos Autores tiene el libro?");
+                    numeroAutores = Entrada.entero();
+                    if (numeroAutores < 1) {
+                        System.out.println("Error al introducir el número de autores");
+                    }
+                } while (numeroAutores < 1);
 
-            for (int i = 0; i < numeroAutores; i++) { //hacemos un for normal para recorrer el numero de veces que diga la entrada de datos
-                Autor autorTemporal = nuevoAutor();
-                libroNuevo.addAutor(autorTemporal);
+                for (int i = 0; i < numeroAutores; i++) { //hacemos un for normal para recorrer el numero de veces que diga la entrada de datos
+                    Autor autorTemporal = nuevoAutor();
+                    libroNuevo.addAutor(autorTemporal);
+                }
+
+                return libroNuevo;
+            }else{
+                System.out.println("ha elegido Audiolibro");
+                System.out.println("Introduce el número ISBN.");
+                System.out.println("Debe comenzar con 978 o 979, seguido por números.");
+                System.out.println("Ejemplo válido: 978-3-16-148410-0");
+                String isbn = Entrada.cadena();
+                System.out.println("Inserta titulo del libro");
+                String titulo = Entrada.cadena();
+                System.out.println("Introduce el año del libro que debe ser un número positivo");
+                Integer anio = Entrada.entero();
+                System.out.println("Introduzca la Categoria del Libro");
+                for (int i = 0; i < Categoria.values().length; i++) {
+                    System.out.printf("%d.- %s%n", Categoria.values()[i].ordinal() + 1, Categoria.values()[i]);
+                }
+                int numCategoria;
+                do {
+                    System.out.println("Introduzca la Categoria del Libro 1-7");
+                    numCategoria = Entrada.entero();
+                } while (numCategoria < 1 || numCategoria >= Categoria.values().length + 1);
+                Categoria categoria = Categoria.values()[numCategoria - 1];
+                System.out.println("Introduce los minutos Audiolibro");
+                int minutos=Entrada.entero();
+                Duration duracion=Duration.ofMinutes(minutos);
+                System.out.println("Introduce el Formato del Audiolibro"
+                +"\nmp3, mp4B, AA/AAX u otro");
+                String formato=Entrada.cadena();
+
+                Libro libroNuevo = new Audiolibro(isbn, titulo, anio, categoria,duracion,formato);
+                int numeroAutores = -1;
+                do { // Ahora no hay maximo de autores.
+                    System.out.println("¿Cuántos Autores tiene el libro?");
+                    numeroAutores = Entrada.entero();
+                    if (numeroAutores < 1) {
+                        System.out.println("Error al introducir el número de autores");
+                    }
+                } while (numeroAutores < 1);
+
+                for (int i = 0; i < numeroAutores; i++) { //hacemos un for normal para recorrer el numero de veces que diga la entrada de datos
+                    Autor autorTemporal = nuevoAutor();
+                    libroNuevo.addAutor(autorTemporal);
+                }
+
+                return libroNuevo;
             }
-
-            return libroNuevo;
         }
 
     }

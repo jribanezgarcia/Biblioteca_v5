@@ -121,13 +121,17 @@ public class Libro implements Comparable<Libro>{
 
         }
 
-
     @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Libro libro)) return false;
+        return Objects.equals(getIsbn(), libro.getIsbn());
+    }
+/*@Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Libro libro = (Libro) o;
         return Objects.equals(getIsbn(), libro.getIsbn());
-    }
+    }*/
 
     @Override
     public int hashCode() {
@@ -142,7 +146,7 @@ public class Libro implements Comparable<Libro>{
                 "\nAño=" + this.anio +
                 "\n" + autoresComoCadena();
     }
-    //metodo ordena primero alfabenticamente sin tener en cuenta mayusculas o minusculas y si hay empate por año.
+    //metodo ordena primero alfabéticamente sin tener en cuenta mayusculas o minúsculas y si hay empate por año mas actual.
     @Override
     public int compareTo(Libro o) {
         int resultadoComparacion = this.titulo.compareToIgnoreCase(o.titulo);

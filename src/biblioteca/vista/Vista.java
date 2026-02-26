@@ -9,6 +9,7 @@ import biblioteca.modelo.dominio.Usuario;
 import java.time.LocalDate;
 import java.time.Period;
 import java.time.format.DateTimeFormatter;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
@@ -119,8 +120,7 @@ public class Vista {
     private void mostrarUsuarios() throws Exception {
         System.out.println("\n|||||  LISTAR USUARIOS  ||||");
         List<Usuario> listadoUsuario = controlador.listadoUsuario();
-        Comparator<Usuario> comparadorNombreUsuario=Comparator.comparing(Usuario::getNombre);
-        listadoUsuario.sort(comparadorNombreUsuario);
+        Collections.sort(listadoUsuario); //Usamos ahora Collections.sort para usar el CompareTo de la clase Usuario implementado por la interfaz
         int contador = 0;
         if(listadoUsuario.size()>0){
             for(Usuario usuario :listadoUsuario){
@@ -161,8 +161,8 @@ public class Vista {
         if(mostrarLibros==null){
             throw new Exception("El listado de libros no puede ser null");
         }
-        Comparator<Libro> comparadorNombreLibro=Comparator.comparing(Libro::getTitulo); //hacemos el comparing por orden alfabetico de titulo
-        mostrarLibros.sort(comparadorNombreLibro);
+        //ahora hacemos Collections sort usando el CompareTo
+        Collections.sort(mostrarLibros);
         int contador = 0;
         if(mostrarLibros.size()>0){
 

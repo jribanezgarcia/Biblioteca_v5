@@ -11,7 +11,7 @@ public class Audiolibro extends Libro{
         this.setFormato(formato);
     }
     public Audiolibro(Audiolibro audiolibro) throws Exception {
-        super(audiolibro.getIsbn(),audiolibro.getTitulo(),audiolibro.getAnio(),audiolibro.getCategoria());
+        super(audiolibro);
         this.setDuracion(audiolibro.getDuracion());
         this.setFormato(audiolibro.getFormato());
 
@@ -42,9 +42,12 @@ public class Audiolibro extends Libro{
     @Override
 
     public String toString() {
-        return "Audiolibro{" +
-                "duracion=" + duracion +
-                ", formato='" + formato + '\'' +
-                '}';
+        long horas = duracion.toHours();
+        int minutos = duracion.toMinutesPart();
+        int segundos = duracion.toSecondsPart();
+        return "\nAudiolibro:"
+                +super.toString()+
+                "Duración= " +horas+": "+minutos+": "+segundos +
+                ", formato='" + formato + '\'';
     }
 }
