@@ -121,17 +121,15 @@ public class Libro implements Comparable<Libro>{
 
         }
 
-    @Override
+
+@Override
     public boolean equals(Object o) {
-        if (!(o instanceof Libro libro)) return false;
+        if (!(o instanceof Libro)) return false;
+
+        Libro libro = (Libro)o; //casteamos Object o para que sea libro.
+
         return Objects.equals(getIsbn(), libro.getIsbn());
     }
-/*@Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        Libro libro = (Libro) o;
-        return Objects.equals(getIsbn(), libro.getIsbn());
-    }*/
 
     @Override
     public int hashCode() {
